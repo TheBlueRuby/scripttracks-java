@@ -1,0 +1,7 @@
+module xyz.avi.scripttracks {
+    requires javafx.controls;
+    requires javafx.fxml;
+
+    opens xyz.avi.scripttracks to javafx.fxml;
+    exports xyz.avi.scripttracks;
+}
