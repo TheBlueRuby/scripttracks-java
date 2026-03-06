@@ -9,4 +9,5 @@ module xyz.avi.scripttracks {
 
     exports xyz.avi.scripttracks;
     exports xyz.avi.scripttracks.ui;
+    exports xyz.avi.scripttracks.types;
 }

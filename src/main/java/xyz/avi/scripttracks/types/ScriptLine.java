@@ -29,6 +29,15 @@ public class ScriptLine {
         return outString.toString();
     }
 
+    @Override
+    public String toString() {
+        StringBuilder outString = new StringBuilder();
+        outString.append("Cue: ").append(cue).append(", ");
+        outString.append("Line Contents: ").append(lineContents).append(", ");
+        outString.append("Faders: ").append(faders.logString());
+
+        return outString.toString();
+    }
 
 
     public String getLineContents() {
