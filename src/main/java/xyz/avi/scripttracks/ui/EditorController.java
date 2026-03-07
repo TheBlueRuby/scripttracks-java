@@ -139,9 +139,8 @@ public class EditorController implements Initializable {
     @FXML
     public void deleteRow() {
         ScriptLine currItem = scriptTable.getSelectionModel().getSelectedItem();
-        ScriptTable appTable = App.getAppScriptTable();
-        //TODO: impl delete
         System.out.println("Deleting: " + currItem);
+        App.getAppScriptTable().remove(currItem);
         refreshTable();
     }
 
