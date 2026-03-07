@@ -1,16 +1,19 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <scripttable>
     <scriptline>
+        <id>96ac4304-b380-414b-a5da-9635bd1a4bdb</id>
         <cue>1</cue>
         <line>File Load Test Line 1</line>
         <faders>IIIIIIII</faders>
     </scriptline>
     <scriptline>
+        <id>f7071220-137f-41e8-a009-31066ddf5869</id>
         <cue>2</cue>
         <line>Test Line 2</line>
         <faders>IIIIIIII</faders>
     </scriptline>
     <scriptline>
+        <id>a3e94ed8-b855-4985-9b1a-1dc585d47397</id>
         <cue>3</cue>
         <line>Test Line 3</line>
         <faders>DUIDDIUD</faders>

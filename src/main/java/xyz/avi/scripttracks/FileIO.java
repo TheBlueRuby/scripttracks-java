@@ -2,6 +2,7 @@ package xyz.avi.scripttracks;
 
 import java.io.FileNotFoundException;
 import java.nio.file.Path;
+import java.util.UUID;
 
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -35,15 +36,16 @@ public class FileIO {
                 if (node.getNodeType() == Node.ELEMENT_NODE) {
                     Element element = (Element) node;
 
+                    UUID id = UUID.fromString(getTagValue("id", element));
                     String cue = getTagValue("cue", element);
                     String lineContents = getTagValue("line", element);
                     String faders = getTagValue("faders", element);
 
                     ScriptLine line;
                     if ("".equals(faders) || faders == null) {
-                        line = new ScriptLine(cue, lineContents);
+                        line = new ScriptLine(id, cue, lineContents);
                     } else {
-                        line = new ScriptLine(cue, lineContents, faders);
+                        line = new ScriptLine(id, cue, lineContents, faders);
                     }
 
                     table.add(line);
@@ -71,6 +73,9 @@ public class FileIO {
             for (ScriptLine line : table) {
                 Element itemElement = doc.createElement("scriptline");
 
+                Element idElement = doc.createElement("id");
+                idElement.appendChild(doc.createTextNode(line.getId().toString()));
+
                 Element cueElement = doc.createElement("cue");
                 cueElement.appendChild(doc.createTextNode(line.getCue()));
 
@@ -80,6 +85,7 @@ public class FileIO {
                 Element faderElement = doc.createElement("faders");
                 faderElement.appendChild(doc.createTextNode(line.getFaders().toString()));
 
+                itemElement.appendChild(idElement);
                 itemElement.appendChild(cueElement);
                 itemElement.appendChild(lineElement);
                 itemElement.appendChild(faderElement);
