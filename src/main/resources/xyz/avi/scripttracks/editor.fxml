@@ -13,10 +13,10 @@
 <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1200.0" spacing="20.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="xyz.avi.scripttracks.ui.EditorController">
    <children>
       <MenuBar>
-        <menus>
-          <Menu mnemonicParsing="false" text="File">
-            <items>
-              <MenuItem fx:id="menuFileOpen" mnemonicParsing="false" onAction="#openFile" text="Open File...">
+         <menus>
+            <Menu mnemonicParsing="false" text="File">
+               <items>
+                  <MenuItem fx:id="menuFileOpen" mnemonicParsing="false" onAction="#openFile" text="Open File...">
                      <accelerator>
                         <KeyCodeCombination alt="UP" code="O" control="DOWN" meta="UP" shift="UP" shortcut="UP" />
                      </accelerator>
@@ -34,37 +34,37 @@
                   </MenuItem>
                   <SeparatorMenuItem mnemonicParsing="false" />
                   <MenuItem mnemonicParsing="false" text="Close" />
-            </items>
-          </Menu>
-          <Menu mnemonicParsing="false" text="Edit">
-            <items>
-              <MenuItem fx:id="menuEditInsert" mnemonicParsing="false" onAction="#insertRow" text="Insert">
+               </items>
+            </Menu>
+            <Menu mnemonicParsing="false" text="Edit">
+               <items>
+                  <MenuItem fx:id="menuEditInsert" mnemonicParsing="false" onAction="#insertRow" text="Insert">
                      <accelerator>
                         <KeyCodeCombination alt="UP" code="I" control="DOWN" meta="UP" shift="UP" shortcut="UP" />
                      </accelerator>
                   </MenuItem>
                   <MenuItem fx:id="menuEditDelete" mnemonicParsing="false" onAction="#deleteRow" text="Delete" />
-            </items>
-          </Menu>
-          <Menu mnemonicParsing="false" text="Help">
-            <items>
-              <MenuItem mnemonicParsing="false" text="About" />
-            </items>
-          </Menu>
-        </menus>
+               </items>
+            </Menu>
+            <Menu mnemonicParsing="false" text="Help">
+               <items>
+                  <MenuItem mnemonicParsing="false" text="About" />
+               </items>
+            </Menu>
+         </menus>
       </MenuBar>
-      <TableView editable="true" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" VBox.vgrow="ALWAYS">
-        <columns>
-          <TableColumn id="lineNumCol" maxWidth="128.0" minWidth="32.0" prefWidth="64.0" text="#" />
-          <TableColumn id="lines" maxWidth="1.7976931348623157E308" minWidth="320.0" prefWidth="640.0" sortable="false" text="Lines" />
-            <TableColumn id="faders" maxWidth="320.0" minWidth="64.0" prefWidth="128.0" sortable="false" text="Faders Changed" />
-        </columns>
-         <columnResizePolicy>
-            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
-         </columnResizePolicy>
+      <TableView fx:id="scriptTable" editable="true" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="720.0" prefWidth="1280.0" VBox.vgrow="ALWAYS">
+         <columns>
+            <TableColumn id="lineNumCol" fx:id="cueColumn" maxWidth="128.0" minWidth="32.0" prefWidth="64.0" text="#" />
+            <TableColumn id="lines" fx:id="lineColumn" minWidth="320.0" sortable="false" text="Lines" />
+            <TableColumn id="faders" fx:id="faderColumn" maxWidth="320.0" minWidth="64.0" prefWidth="128.0" sortable="false" text="Faders Changed" />
+         </columns>
          <VBox.margin>
             <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
          </VBox.margin>
+         <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+         </columnResizePolicy>
       </TableView>
    </children>
 </VBox>

@@ -28,6 +28,19 @@ public class FaderList {
 
     @Override
     public String toString() {
+        StringBuilder outString = new StringBuilder("");
+        for (FaderState state : faders) {
+            switch (state) {
+                case FaderState.IDLE -> outString.append("I");
+                case FaderState.MOVE_UP -> outString.append("U");
+                case FaderState.MOVE_DOWN -> outString.append("D");
+                default -> throw new AssertionError();
+            }
+        }
+        return outString.toString();
+    }
+
+    public String logString() {
         StringBuilder outString = new StringBuilder("Faders: ");
         for (FaderState state : faders) {
             switch (state) {
