@@ -11,6 +11,7 @@ import javafx.scene.control.MenuItem;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
+import xyz.avi.scripttracks.App;
 import xyz.avi.scripttracks.types.FaderList;
 import xyz.avi.scripttracks.types.ScriptLine;
 
@@ -54,15 +55,27 @@ public class EditorController implements Initializable {
     // Edit    
     @FXML
     private MenuItem menuEditInsert;
+    @FXML
     public void insertRow() {
         System.out.println("Insert");
     }
 
     @FXML
     private MenuItem menuEditDelete;
+    @FXML
     public void deleteRow() {
         System.out.println("Delete");
     }
+
+    // View
+    @FXML
+    private MenuItem menuViewRefresh;
+    @FXML
+    public void refreshTable() {
+        System.out.println("Refresh");
+        scriptList = FXCollections.observableArrayList(App.getAppScriptTable());
+    }
+
 
     // -------- Table --------
 
@@ -71,11 +84,7 @@ public class EditorController implements Initializable {
     @FXML private TableColumn<ScriptLine, String> lineColumn;
     @FXML private TableColumn<ScriptLine, FaderList> faderColumn;
 
-    public ObservableList<ScriptLine> scriptList = FXCollections.observableArrayList( //TODO: Replace dummy data
-        new ScriptLine("1", "Test Line 1"),
-        new ScriptLine("2", "Test Line 2", new FaderList()),
-        new ScriptLine("3", "Test Line 3", FaderList.fromString("DUIDDIUD"))
-    );
+    public ObservableList<ScriptLine> scriptList = FXCollections.observableArrayList(App.getAppScriptTable());
 
 
     

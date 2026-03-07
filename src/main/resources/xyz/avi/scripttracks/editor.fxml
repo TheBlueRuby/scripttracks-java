@@ -46,6 +46,15 @@
                   <MenuItem fx:id="menuEditDelete" mnemonicParsing="false" onAction="#deleteRow" text="Delete" />
                </items>
             </Menu>
+            <Menu mnemonicParsing="false" text="View">
+               <items>
+                  <MenuItem fx:id="menuViewRefresh" mnemonicParsing="false" onAction="#refreshTable" text="Refresh">
+                     <accelerator>
+                        <KeyCodeCombination alt="UP" code="R" control="DOWN" meta="UP" shift="UP" shortcut="UP" />
+                     </accelerator>
+                  </MenuItem>
+               </items>
+            </Menu>
             <Menu mnemonicParsing="false" text="Help">
                <items>
                   <MenuItem mnemonicParsing="false" text="About" />
