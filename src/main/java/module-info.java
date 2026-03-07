@@ -6,6 +6,7 @@ module xyz.avi.scripttracks {
 
     
     opens xyz.avi.scripttracks to javafx.fxml;
+    opens xyz.avi.scripttracks.ui to javafx.fxml;
 
     exports xyz.avi.scripttracks;
     exports xyz.avi.scripttracks.ui;

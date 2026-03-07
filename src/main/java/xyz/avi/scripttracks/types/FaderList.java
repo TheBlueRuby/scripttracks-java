@@ -26,6 +26,7 @@ public class FaderList {
         return new FaderList(fadeArr);
     }
 
+    @Override
     public String toString() {
         StringBuilder outString = new StringBuilder("Faders: ");
         for (FaderState state : faders) {
