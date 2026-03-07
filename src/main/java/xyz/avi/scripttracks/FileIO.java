@@ -25,7 +25,7 @@ public class FileIO {
             Document doc = dBuilder.parse(path.toFile());
             doc.getDocumentElement().normalize();
 
-            NodeList nList = doc.getElementsByTagName("Line");
+            NodeList nList = doc.getElementsByTagName("scriptline");
             for (int i = 0; i < nList.getLength(); i++) {
                 Node node = nList.item(i);
                 if (node.getNodeType() == Node.ELEMENT_NODE) {
@@ -35,7 +35,14 @@ public class FileIO {
                     String lineContents = getTagValue("line", element);
                     String faders = getTagValue("faders", element);
 
-                    table.add(new ScriptLine(cue, lineContents, faders));
+                    ScriptLine line;
+                    if ("".equals(faders) || faders == null) {
+                        line = new ScriptLine(cue, lineContents);
+                    } else {
+                        line = new ScriptLine(cue, lineContents, faders);
+                    }
+
+                    table.add(line);
                 }
             }
 
@@ -54,8 +61,21 @@ public class FileIO {
     }
 
     private static String getTagValue(String sTag, Element eElement) {
-        NodeList nlList = eElement.getElementsByTagName(sTag).item(0).getChildNodes();
-        Node nValue = (Node) nlList.item(0);
-        return nValue.getNodeValue();
+        String retVal = "";
+        try {
+            Node cNodes = eElement.getElementsByTagName(sTag).item(0);
+            if (cNodes == null) {
+                return "";
+            }
+            NodeList nlList = cNodes.getChildNodes();
+            Node nValue = (Node) nlList.item(0);
+            if (nValue == null) {
+                return "";
+            }
+            retVal = nValue.getNodeValue();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return retVal;
     }
 }

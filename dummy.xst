@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scripttable>
+    <scriptline>
+        <cue>1</cue>
+        <line>File Load Test Line 1</line>
+    </scriptline>
+    <scriptline>
+        <cue>2</cue>
+        <line>Test Line 2</line>
+        <faders></faders>
+    </scriptline>
+    <scriptline>
+        <cue>3</cue>
+        <line>Test Line 3</line>
+        <faders>DUIDDIUD</faders>
+    </scriptline>
+</scripttable>

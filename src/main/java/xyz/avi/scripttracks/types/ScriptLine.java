@@ -7,11 +7,14 @@ public class ScriptLine {
 
     public ScriptLine(String cue) {
         this.cue = cue;
+        this.lineContents = "";
+        this.faders = new FaderList();
     }
 
     public ScriptLine(String cue, String lineContents) {
         this.cue = cue;
         this.lineContents = lineContents;
+        this.faders = new FaderList();
     }
 
     public ScriptLine(String cue, String lineContents, FaderList faders) {

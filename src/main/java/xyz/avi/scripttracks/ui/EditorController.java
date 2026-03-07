@@ -1,5 +1,6 @@
 package xyz.avi.scripttracks.ui;
 
+import java.io.File;
 import java.net.URL;
 import java.util.ResourceBundle;
 
@@ -11,11 +12,19 @@ import javafx.scene.control.MenuItem;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.VBox;
+import javafx.stage.FileChooser;
+import javafx.stage.FileChooser.ExtensionFilter;
+import javafx.stage.Stage;
 import xyz.avi.scripttracks.App;
+import xyz.avi.scripttracks.FileIO;
 import xyz.avi.scripttracks.types.FaderList;
 import xyz.avi.scripttracks.types.ScriptLine;
+import xyz.avi.scripttracks.types.ScriptTable;
 
 public class EditorController implements Initializable {
+    @FXML
+    private VBox root;
 
     @Override
     public void initialize(URL arg0, ResourceBundle arg1) {
@@ -33,28 +42,43 @@ public class EditorController implements Initializable {
     // File
     @FXML
     private MenuItem menuFileOpen;
+
     @FXML
     public void openFile() { //TODO: impl
         System.out.println("Open File...");
+
+        Stage stage = (Stage) root.getScene().getWindow();
+
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Open ScriptTrack File");
+        fileChooser.setSelectedExtensionFilter(new ExtensionFilter("ScriptTracks", "*.xst"));
+        fileChooser.setSelectedExtensionFilter(new ExtensionFilter("XML File", "*.xml"));
+        fileChooser.setSelectedExtensionFilter(new ExtensionFilter("All Files", "*.*"));
+        File chosenFile = fileChooser.showOpenDialog(stage);
+        App.setAppScriptTable(FileIO.readFile(chosenFile.toPath()));
+        refreshTable();
     }
 
     @FXML
     private MenuItem menuFileSave;
+
     @FXML
-    public void saveFile() {//TODO: impl
-        System.out.println("Save File...");    
-    }
-    
-    @FXML
-    private MenuItem menuFileSaveAs;
-    @FXML
-    public void saveAsFile() {//TODO: impl
-        System.out.println("Save File As...");    
+    public void saveFile() {// TODO: impl
+        System.out.println("Save File...");
     }
 
-    // Edit    
+    @FXML
+    private MenuItem menuFileSaveAs;
+
+    @FXML
+    public void saveAsFile() {// TODO: impl
+        System.out.println("Save File As...");
+    }
+
+    // Edit
     @FXML
     private MenuItem menuEditInsert;
+
     @FXML
     public void insertRow() {
         System.out.println("Insert");
@@ -62,6 +86,7 @@ public class EditorController implements Initializable {
 
     @FXML
     private MenuItem menuEditDelete;
+
     @FXML
     public void deleteRow() {
         System.out.println("Delete");
@@ -70,22 +95,26 @@ public class EditorController implements Initializable {
     // View
     @FXML
     private MenuItem menuViewRefresh;
+
     @FXML
     public void refreshTable() {
-        System.out.println("Refresh");
-        scriptList = FXCollections.observableArrayList(App.getAppScriptTable());
+        ScriptTable table = App.getAppScriptTable();
+        System.out.println("Refresh " + table.toString());
+        scriptList = FXCollections.observableArrayList(table);
+        scriptTable.setItems(scriptList);
     }
-
 
     // -------- Table --------
 
-    @FXML private TableView<ScriptLine> scriptTable;
-    @FXML private TableColumn<ScriptLine, String> cueColumn;
-    @FXML private TableColumn<ScriptLine, String> lineColumn;
-    @FXML private TableColumn<ScriptLine, FaderList> faderColumn;
+    @FXML
+    private TableView<ScriptLine> scriptTable;
+    @FXML
+    private TableColumn<ScriptLine, String> cueColumn;
+    @FXML
+    private TableColumn<ScriptLine, String> lineColumn;
+    @FXML
+    private TableColumn<ScriptLine, FaderList> faderColumn;
 
     public ObservableList<ScriptLine> scriptList = FXCollections.observableArrayList(App.getAppScriptTable());
 
-
-    
 }
