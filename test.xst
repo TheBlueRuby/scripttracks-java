@@ -1,13 +1,14 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <scripttable>
     <scriptline>
         <cue>1</cue>
         <line>File Load Test Line 1</line>
+        <faders>IIIIIIII</faders>
     </scriptline>
     <scriptline>
         <cue>2</cue>
         <line>Test Line 2</line>
-        <faders></faders>
+        <faders>IIIIIIII</faders>
     </scriptline>
     <scriptline>
         <cue>3</cue>

@@ -44,17 +44,20 @@ public class EditorController implements Initializable {
     private MenuItem menuFileOpen;
 
     @FXML
-    public void openFile() { //TODO: impl
+    public void openFile() {
         System.out.println("Open File...");
 
         Stage stage = (Stage) root.getScene().getWindow();
 
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Open ScriptTrack File");
-        fileChooser.setSelectedExtensionFilter(new ExtensionFilter("ScriptTracks", "*.xst"));
-        fileChooser.setSelectedExtensionFilter(new ExtensionFilter("XML File", "*.xml"));
-        fileChooser.setSelectedExtensionFilter(new ExtensionFilter("All Files", "*.*"));
+        fileChooser.getExtensionFilters().addAll(
+            new ExtensionFilter("ScriptTrack File", "*.xst"),
+            new ExtensionFilter("XML File", "*.xml"),
+            new ExtensionFilter("All Files", "*.*")
+        );
         File chosenFile = fileChooser.showOpenDialog(stage);
+        App.setCurrentFile(chosenFile);
         App.setAppScriptTable(FileIO.readFile(chosenFile.toPath()));
         refreshTable();
     }
@@ -65,14 +68,44 @@ public class EditorController implements Initializable {
     @FXML
     public void saveFile() {// TODO: impl
         System.out.println("Save File...");
+        if (App.getCurrentFile() == null) {
+            saveFileAs();
+            return;
+        } else {
+            FileIO.saveFile(App.getAppScriptTable(), App.getCurrentFile().toPath());
+        }
     }
 
     @FXML
     private MenuItem menuFileSaveAs;
 
     @FXML
-    public void saveAsFile() {// TODO: impl
+    public void saveFileAs() {// TODO: impl
         System.out.println("Save File As...");
+
+        Stage stage = (Stage) root.getScene().getWindow();
+
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Save ScriptTrack File");
+        fileChooser.getExtensionFilters().addAll(
+            new ExtensionFilter("ScriptTrack File", "*.xst"),
+            new ExtensionFilter("XML File", "*.xml"),
+            new ExtensionFilter("All Files", "*.*")
+        );
+        fileChooser.setInitialFileName("New Script");
+        File chosenFile = fileChooser.showSaveDialog(stage);
+        FileIO.saveFile(App.getAppScriptTable(), chosenFile.toPath());
+    }
+
+    @FXML
+    MenuItem menuFileClose;
+
+    @FXML
+    public void closeFile() {
+        System.out.println("Close");
+        App.setCurrentFile(null);
+        App.setAppScriptTable(new ScriptTable());
+        refreshTable();
     }
 
     // Edit

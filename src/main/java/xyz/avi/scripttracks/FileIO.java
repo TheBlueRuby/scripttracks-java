@@ -5,6 +5,10 @@ import java.nio.file.Path;
 
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.transform.Transformer;
+import javax.xml.transform.TransformerFactory;
+import javax.xml.transform.dom.DOMSource;
+import javax.xml.transform.stream.StreamResult;
 
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
@@ -57,7 +61,44 @@ public class FileIO {
     }
 
     public static void saveFile(ScriptTable table, Path path) {
+        try {
+            DocumentBuilderFactory dbFactory = DocumentBuilderFactory.newInstance();
+            DocumentBuilder dBuilder = dbFactory.newDocumentBuilder();
+            Document doc = dBuilder.newDocument();
 
+            Element root = doc.createElement("scripttable");
+
+            for (ScriptLine line : table) {
+                Element itemElement = doc.createElement("scriptline");
+
+                Element cueElement = doc.createElement("cue");
+                cueElement.appendChild(doc.createTextNode(line.getCue()));
+
+                Element lineElement = doc.createElement("line");
+                lineElement.appendChild(doc.createTextNode(line.getLineContents()));
+
+                Element faderElement = doc.createElement("faders");
+                faderElement.appendChild(doc.createTextNode(line.getFaders().toString()));
+
+                itemElement.appendChild(cueElement);
+                itemElement.appendChild(lineElement);
+                itemElement.appendChild(faderElement);
+                root.appendChild(itemElement);
+            }
+            doc.appendChild(root);
+
+            TransformerFactory transformerFactory = TransformerFactory.newInstance();
+            Transformer transformer = transformerFactory.newTransformer();
+            DOMSource source = new DOMSource(doc);
+
+            StreamResult result = new StreamResult(path.toFile());
+            transformer.transform(source, result);
+
+            System.out.println("Saved!");
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     private static String getTagValue(String sTag, Element eElement) {

@@ -1,5 +1,6 @@
 package xyz.avi.scripttracks;
 
+import java.io.File;
 import java.io.IOException;
 
 import javafx.application.Application;
@@ -14,6 +15,7 @@ import xyz.avi.scripttracks.types.ScriptTable;
  */
 public class App extends Application {
     public static ScriptTable appScriptTable;
+    public static File currentFile;
 
     private static Scene scene;
 
@@ -35,6 +37,8 @@ public class App extends Application {
         launch();
     }
 
+    
+
     public static ScriptTable getAppScriptTable() {
         return appScriptTable;
     }
@@ -42,5 +46,14 @@ public class App extends Application {
     public static void setAppScriptTable(ScriptTable appScriptTable) {
         App.appScriptTable = appScriptTable;
     }
+
+    public static File getCurrentFile() {
+        return currentFile;
+    }
+
+    public static void setCurrentFile(File currentFile) {
+        App.currentFile = currentFile;
+    }
+
 
 }
