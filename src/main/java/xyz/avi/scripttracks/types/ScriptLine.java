@@ -20,11 +20,17 @@ public class ScriptLine {
         this.faders = faders;
     }
 
+    public ScriptLine(String cue, String lineContents, String faderString) {
+        this.cue = cue;
+        this.lineContents = lineContents;
+        this.faders = FaderList.fromString(faderString);
+    }
+
     public String logString() {
         StringBuilder outString = new StringBuilder();
         outString.append("Cue: ").append(cue).append("\n");
         outString.append("Line Contents: ").append(lineContents).append("\n");
-        outString.append("Faders: ").append(faders.logString()).append("\n");
+        outString.append("Faders: ").append(faders.toString()).append("\n");
 
         return outString.toString();
     }
@@ -34,7 +40,7 @@ public class ScriptLine {
         StringBuilder outString = new StringBuilder();
         outString.append("Cue: ").append(cue).append(", ");
         outString.append("Line Contents: ").append(lineContents).append(", ");
-        outString.append("Faders: ").append(faders.logString());
+        outString.append("Faders: ").append(faders.toString());
 
         return outString.toString();
     }

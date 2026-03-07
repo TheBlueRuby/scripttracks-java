@@ -9,7 +9,24 @@ public class FaderList {
         Arrays.fill(faders, FaderState.IDLE);
     }
 
-    public String logString() {
+    public FaderList(FaderState[] faders) {
+        this.faders = faders;
+    }
+
+    public static FaderList fromString(String faderString) {
+        FaderState[] fadeArr = new FaderState[8];
+        for (int i = 0; i < 8; i++) {
+            switch (faderString.toCharArray()[i]) {
+                case 'I' -> fadeArr[i] = FaderState.IDLE;
+                case 'U' -> fadeArr[i] = FaderState.MOVE_UP;
+                case 'D' -> fadeArr[i] = FaderState.MOVE_DOWN;
+                default -> fadeArr[i] = FaderState.IDLE;
+            }
+        }
+        return new FaderList(fadeArr);
+    }
+
+    public String toString() {
         StringBuilder outString = new StringBuilder("Faders: ");
         for (FaderState state : faders) {
             switch (state) {

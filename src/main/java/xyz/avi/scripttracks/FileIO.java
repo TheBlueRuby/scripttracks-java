@@ -1,17 +1,61 @@
 package xyz.avi.scripttracks;
 
+import java.io.FileNotFoundException;
 import java.nio.file.Path;
 
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
+
+import org.w3c.dom.Document;
+import org.w3c.dom.Element;
+import org.w3c.dom.Node;
+import org.w3c.dom.NodeList;
+
+import xyz.avi.scripttracks.types.ScriptLine;
 import xyz.avi.scripttracks.types.ScriptTable;
 
 public class FileIO {
     // TODO: impl
     public static ScriptTable readFile(Path path) {
-        
+        ScriptTable table = new ScriptTable();
+        try {
+            DocumentBuilderFactory dbFactory = DocumentBuilderFactory.newInstance();
+            DocumentBuilder dBuilder = dbFactory.newDocumentBuilder();
+
+            Document doc = dBuilder.parse(path.toFile());
+            doc.getDocumentElement().normalize();
+
+            NodeList nList = doc.getElementsByTagName("Line");
+            for (int i = 0; i < nList.getLength(); i++) {
+                Node node = nList.item(i);
+                if (node.getNodeType() == Node.ELEMENT_NODE) {
+                    Element element = (Element) node;
+
+                    String cue = getTagValue("cue", element);
+                    String lineContents = getTagValue("line", element);
+                    String faders = getTagValue("faders", element);
+
+                    table.add(new ScriptLine(cue, lineContents, faders));
+                }
+            }
+
+        } catch (Exception e) {
+            if (e instanceof FileNotFoundException) {
+                System.err.println("File Not Found: " + path.toString());
+            } else {
+                e.printStackTrace();
+            }
+        }
+        return table;
     }
 
     public static void saveFile(ScriptTable table, Path path) {
 
     }
 
+    private static String getTagValue(String sTag, Element eElement) {
+        NodeList nlList = eElement.getElementsByTagName(sTag).item(0).getChildNodes();
+        Node nValue = (Node) nlList.item(0);
+        return nValue.getNodeValue();
+    }
 }
