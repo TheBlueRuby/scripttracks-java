@@ -8,6 +8,7 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Button;
 import javafx.scene.control.MenuItem;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -115,6 +116,21 @@ public class EditorController implements Initializable {
     @FXML
     public void insertRow() {
         System.out.println("Insert");
+        ScriptTable appTable = App.getAppScriptTable();
+        appTable.add(new ScriptLine());
+        scriptTable.getSelectionModel().select(appTable.size(), lineColumn);
+        editRow();
+
+    }
+
+    @FXML
+    private MenuItem menuEditModify;
+    @FXML
+    public void editRow() {
+        ScriptLine currItem = scriptTable.getSelectionModel().getSelectedItem();
+        //TODO: show edit popup
+        System.out.println("Editing: " + currItem);
+        refreshTable();
     }
 
     @FXML
@@ -122,7 +138,11 @@ public class EditorController implements Initializable {
 
     @FXML
     public void deleteRow() {
-        System.out.println("Delete");
+        ScriptLine currItem = scriptTable.getSelectionModel().getSelectedItem();
+        ScriptTable appTable = App.getAppScriptTable();
+        //TODO: impl delete
+        System.out.println("Deleting: " + currItem);
+        refreshTable();
     }
 
     // View
@@ -136,6 +156,14 @@ public class EditorController implements Initializable {
         scriptList = FXCollections.observableArrayList(table);
         scriptTable.setItems(scriptList);
     }
+
+    // -------- Toolbar --------
+    @FXML
+    private Button toolbarAdd;
+    @FXML
+    private Button toolbarEdit;
+    @FXML
+    private Button toolbarDelete;
 
     // -------- Table --------
 

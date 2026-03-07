@@ -5,6 +5,12 @@ public class ScriptLine {
     private String lineContents;
     private FaderList faders;
 
+    public ScriptLine() {
+        this.cue = "";
+        this.lineContents = "";
+        this.faders = new FaderList();
+    }
+
     public ScriptLine(String cue) {
         this.cue = cue;
         this.lineContents = "";
