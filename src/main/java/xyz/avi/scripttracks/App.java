@@ -23,7 +23,7 @@ public class App extends Application {
     public void start(Stage stage) throws IOException {
         setAppScriptTable(new ScriptTable());
 
-        scene = new Scene(loadFXML("editor"), 1280, 720);
+        scene = new Scene(loadFXML("TableView"), 1280, 720);
         stage.setScene(scene);
         stage.show();
     }
