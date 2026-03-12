@@ -2,8 +2,6 @@ package xyz.avi.scripttracks.types;
 
 import java.util.Arrays;
 
-import xyz.avi.scripttracks.types.Fader.FaderState;
-
 public class FaderList {
     private FaderState[] faders = new FaderState[8];
 
@@ -18,7 +16,7 @@ public class FaderList {
     public static FaderList fromString(String faderString) {
         FaderState[] fadeArr = new FaderState[8];
         for (int i = 0; i < 8; i++) {
-            fadeArr[i] = Fader.fromString(String.valueOf(faderString.toCharArray()[i]));
+            fadeArr[i] = FaderState.fromString(String.valueOf(faderString.toCharArray()[i]));
         }
         return new FaderList(fadeArr);
     }
@@ -27,7 +25,7 @@ public class FaderList {
     public String toString() {
         StringBuilder outString = new StringBuilder("");
         for (FaderState state : faders) {
-            outString.append(Fader.asString(state));
+            outString.append(state.asString());
         }
         return outString.toString();
     }
@@ -35,7 +33,7 @@ public class FaderList {
     public String logString() {
         StringBuilder outString = new StringBuilder("Faders: ");
         for (FaderState state : faders) {
-            outString.append(Fader.asString(state));
+            outString.append(state.asString());
         }
         return outString.toString();
     }

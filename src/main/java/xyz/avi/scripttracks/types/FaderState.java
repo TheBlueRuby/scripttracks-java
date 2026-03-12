@@ -1,12 +1,10 @@
 package xyz.avi.scripttracks.types;
 
-public class Fader {
-    public enum FaderState {
-        IDLE,
-        MOVE_UP,
-        MOVE_DOWN,
-        CUT
-    }
+public enum FaderState {
+    IDLE,
+    MOVE_UP,
+    MOVE_DOWN,
+    CUT;
 
     public static FaderState fromString(String stateStr) {
         FaderState val;
@@ -20,9 +18,9 @@ public class Fader {
         return val;
     }
 
-    public static String asString(FaderState state) {
+    public String asString() {
         String val;
-        switch (state) {
+        switch (this) {
             case FaderState.IDLE -> val = "I";
             case FaderState.MOVE_UP -> val = "U";
             case FaderState.MOVE_DOWN -> val = "D";
@@ -32,9 +30,9 @@ public class Fader {
         return val;
     }
 
-    public static String dispString(FaderState state) {
+    public String dispString() {
         String val;
-        switch (state) {
+        switch (this) {
             case FaderState.IDLE -> val = " ";
             case FaderState.MOVE_UP -> val = "↑";
             case FaderState.MOVE_DOWN -> val = "↓";

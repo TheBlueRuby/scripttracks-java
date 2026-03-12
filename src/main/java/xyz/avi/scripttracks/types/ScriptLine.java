@@ -67,7 +67,7 @@ public class ScriptLine {
     }
 
     public SimpleStringProperty getFaderProp(int faderNum) {
-        return new SimpleStringProperty(Fader.dispString(faders.numGetFader(faderNum)));
+        return new SimpleStringProperty(faders.numGetFader(faderNum).dispString());
     }
 
 
