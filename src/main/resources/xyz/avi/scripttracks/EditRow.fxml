@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+
+<VBox alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" spacing="20.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="xyz.avi.scripttracks.ui.EditRowController">
+   <children>
+      <HBox alignment="CENTER" prefWidth="200.0" spacing="20.0">
+         <children>
+            <Label alignment="CENTER" text="Cue" textAlignment="CENTER" />
+            <TextField HBox.hgrow="ALWAYS" fx:id="cueTextbox" />
+         </children>
+         <VBox.margin>
+            <Insets />
+         </VBox.margin>
+      </HBox>
+      <VBox prefWidth="100.0" spacing="5.0">
+         <children>
+            <Label text="Line" />
+            <TextArea prefHeight="200.0" prefWidth="200.0" fx:id="lineTextbox" />
+         </children>
+      </VBox>
+      <VBox prefWidth="100.0" spacing="5.0">
+         <children>
+            <Label text="Faders" />
+            <HBox prefWidth="200.0" spacing="20.0">
+               <children>
+                  <ChoiceBox prefWidth="150.0" fx:id="faderDropdown1"/>
+                  <ChoiceBox prefWidth="150.0" fx:id="faderDropdown2"/>
+                  <ChoiceBox prefWidth="150.0" fx:id="faderDropdown3"/>
+                  <ChoiceBox prefWidth="150.0" fx:id="faderDropdown4"/>
+                  <ChoiceBox prefWidth="150.0" fx:id="faderDropdown5"/>
+                  <ChoiceBox prefWidth="150.0" fx:id="faderDropdown6"/>
+                  <ChoiceBox prefWidth="150.0" fx:id="faderDropdown7"/>
+                  <ChoiceBox prefWidth="150.0" fx:id="faderDropdown8"/>
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </children>
+   <padding>
+      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+   </padding>
+</VBox>

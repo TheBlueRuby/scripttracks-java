@@ -1,6 +1,7 @@
 package xyz.avi.scripttracks.ui;
 
 import java.io.File;
+import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
@@ -23,7 +24,7 @@ import xyz.avi.scripttracks.types.FaderList;
 import xyz.avi.scripttracks.types.ScriptLine;
 import xyz.avi.scripttracks.types.ScriptTable;
 
-public class EditorController implements Initializable {
+public class TableViewController implements Initializable {
     @FXML
     private VBox root;
 
@@ -67,7 +68,6 @@ public class EditorController implements Initializable {
         System.out.println("Save File...");
         if (App.getCurrentFile() == null) {
             saveFileAs();
-            return;
         } else {
             FileIO.saveFile(App.getAppScriptTable(), App.getCurrentFile().toPath());
         }
@@ -124,8 +124,12 @@ public class EditorController implements Initializable {
     @FXML
     public void editRow() {
         ScriptLine currItem = scriptTable.getSelectionModel().getSelectedItem();
-        // TODO: show edit popup
         System.out.println("Editing: " + currItem);
+        try {
+            App.showModal("EditRow", root.getScene().getWindow(), currItem);
+        } catch (IOException ex) {
+            System.getLogger(TableViewController.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
         refreshTable();
     }
 
