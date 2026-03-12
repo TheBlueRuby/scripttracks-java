@@ -29,10 +29,7 @@ public class EditorController implements Initializable {
 
     @Override
     public void initialize(URL arg0, ResourceBundle arg1) {
-        cueColumn.setCellValueFactory(new PropertyValueFactory<>("cue"));
-        lineColumn.setCellValueFactory(new PropertyValueFactory<>("lineContents"));
-        faderColumn.setCellValueFactory(new PropertyValueFactory<>("faders"));
-        scriptTable.setItems(scriptList);
+        initTable();
 
         lineColumn.maxWidthProperty().bind(scriptTable.widthProperty().multiply(0.8));
         lineColumn.prefWidthProperty().bind(scriptTable.widthProperty().multiply(0.8));
@@ -53,10 +50,9 @@ public class EditorController implements Initializable {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Open ScriptTrack File");
         fileChooser.getExtensionFilters().addAll(
-            new ExtensionFilter("ScriptTrack File", "*.xst"),
-            new ExtensionFilter("XML File", "*.xml"),
-            new ExtensionFilter("All Files", "*.*")
-        );
+                new ExtensionFilter("ScriptTrack File", "*.xst"),
+                new ExtensionFilter("XML File", "*.xml"),
+                new ExtensionFilter("All Files", "*.*"));
         File chosenFile = fileChooser.showOpenDialog(stage);
         App.setCurrentFile(chosenFile);
         App.setAppScriptTable(FileIO.readFile(chosenFile.toPath()));
@@ -89,10 +85,9 @@ public class EditorController implements Initializable {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Save ScriptTrack File");
         fileChooser.getExtensionFilters().addAll(
-            new ExtensionFilter("ScriptTrack File", "*.xst"),
-            new ExtensionFilter("XML File", "*.xml"),
-            new ExtensionFilter("All Files", "*.*")
-        );
+                new ExtensionFilter("ScriptTrack File", "*.xst"),
+                new ExtensionFilter("XML File", "*.xml"),
+                new ExtensionFilter("All Files", "*.*"));
         fileChooser.setInitialFileName("New Script");
         File chosenFile = fileChooser.showSaveDialog(stage);
         FileIO.saveFile(App.getAppScriptTable(), chosenFile.toPath());
@@ -125,10 +120,11 @@ public class EditorController implements Initializable {
 
     @FXML
     private MenuItem menuEditModify;
+
     @FXML
     public void editRow() {
         ScriptLine currItem = scriptTable.getSelectionModel().getSelectedItem();
-        //TODO: show edit popup
+        // TODO: show edit popup
         System.out.println("Editing: " + currItem);
         refreshTable();
     }
@@ -166,14 +162,47 @@ public class EditorController implements Initializable {
 
     // -------- Table --------
 
+    private void initTable() {
+        cueColumn.setCellValueFactory(new PropertyValueFactory<>("cue"));
+        lineColumn.setCellValueFactory(new PropertyValueFactory<>("lineContents"));
+        
+        dca1Col.setCellValueFactory(cellData -> cellData.getValue().getFaderProp(1));
+        dca2Col.setCellValueFactory(cellData -> cellData.getValue().getFaderProp(2));
+        dca3Col.setCellValueFactory(cellData -> cellData.getValue().getFaderProp(3));
+        dca4Col.setCellValueFactory(cellData -> cellData.getValue().getFaderProp(4));
+        dca5Col.setCellValueFactory(cellData -> cellData.getValue().getFaderProp(5));
+        dca6Col.setCellValueFactory(cellData -> cellData.getValue().getFaderProp(6));
+        dca7Col.setCellValueFactory(cellData -> cellData.getValue().getFaderProp(7));
+        dca8Col.setCellValueFactory(cellData -> cellData.getValue().getFaderProp(8));
+
+        scriptTable.setItems(scriptList);
+    }
+
     @FXML
     private TableView<ScriptLine> scriptTable;
     @FXML
     private TableColumn<ScriptLine, String> cueColumn;
     @FXML
     private TableColumn<ScriptLine, String> lineColumn;
+
     @FXML
     private TableColumn<ScriptLine, FaderList> faderColumn;
+    @FXML
+    private TableColumn<ScriptLine, String> dca1Col;
+    @FXML
+    private TableColumn<ScriptLine, String> dca2Col;
+    @FXML
+    private TableColumn<ScriptLine, String> dca3Col;
+    @FXML
+    private TableColumn<ScriptLine, String> dca4Col;
+    @FXML
+    private TableColumn<ScriptLine, String> dca5Col;
+    @FXML
+    private TableColumn<ScriptLine, String> dca6Col;
+    @FXML
+    private TableColumn<ScriptLine, String> dca7Col;
+    @FXML
+    private TableColumn<ScriptLine, String> dca8Col;
 
     public ObservableList<ScriptLine> scriptList = FXCollections.observableArrayList(App.getAppScriptTable());
 

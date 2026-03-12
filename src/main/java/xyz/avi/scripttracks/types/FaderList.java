@@ -2,6 +2,8 @@ package xyz.avi.scripttracks.types;
 
 import java.util.Arrays;
 
+import xyz.avi.scripttracks.types.Fader.FaderState;
+
 public class FaderList {
     private FaderState[] faders = new FaderState[8];
 
@@ -16,12 +18,7 @@ public class FaderList {
     public static FaderList fromString(String faderString) {
         FaderState[] fadeArr = new FaderState[8];
         for (int i = 0; i < 8; i++) {
-            switch (faderString.toCharArray()[i]) {
-                case 'I' -> fadeArr[i] = FaderState.IDLE;
-                case 'U' -> fadeArr[i] = FaderState.MOVE_UP;
-                case 'D' -> fadeArr[i] = FaderState.MOVE_DOWN;
-                default -> fadeArr[i] = FaderState.IDLE;
-            }
+            fadeArr[i] = Fader.fromString(String.valueOf(faderString.toCharArray()[i]));
         }
         return new FaderList(fadeArr);
     }
@@ -30,12 +27,7 @@ public class FaderList {
     public String toString() {
         StringBuilder outString = new StringBuilder("");
         for (FaderState state : faders) {
-            switch (state) {
-                case FaderState.IDLE -> outString.append("I");
-                case FaderState.MOVE_UP -> outString.append("U");
-                case FaderState.MOVE_DOWN -> outString.append("D");
-                default -> throw new AssertionError();
-            }
+            outString.append(Fader.asString(state));
         }
         return outString.toString();
     }
@@ -43,12 +35,7 @@ public class FaderList {
     public String logString() {
         StringBuilder outString = new StringBuilder("Faders: ");
         for (FaderState state : faders) {
-            switch (state) {
-                case FaderState.IDLE -> outString.append("I");
-                case FaderState.MOVE_UP -> outString.append("U");
-                case FaderState.MOVE_DOWN -> outString.append("D");
-                default -> throw new AssertionError();
-            }
+            outString.append(Fader.asString(state));
         }
         return outString.toString();
     }
@@ -59,5 +46,27 @@ public class FaderList {
 
     public void setFaders(FaderState[] faders) {
         this.faders = faders;
+    }
+
+    public FaderState getFader(int faderNum) {
+        if (faderNum >= 0 && faderNum < 8) {
+            return faders[faderNum];
+        } else {
+            return FaderState.IDLE;
+        }
+    }
+
+    public FaderState numGetFader(int faderNum) {
+        return getFader(faderNum - 1);
+    }
+
+    public void setFader(int faderNum, FaderState state) {
+        if (faderNum >= 0 && faderNum < 8) {
+            faders[faderNum] = state;
+        }
+    }
+
+    public void numSetFader(int faderNum, FaderState state) {
+        setFader(faderNum - 1, state);
     }
 }

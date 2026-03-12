@@ -2,6 +2,8 @@ package xyz.avi.scripttracks.types;
 
 import java.util.UUID;
 
+import javafx.beans.property.SimpleStringProperty;
+
 public class ScriptLine {
     private UUID id;
     private String cue;
@@ -62,6 +64,10 @@ public class ScriptLine {
         outString.append("Faders: ").append(faders.toString());
 
         return outString.toString();
+    }
+
+    public SimpleStringProperty getFaderProp(int faderNum) {
+        return new SimpleStringProperty(Fader.dispString(faders.numGetFader(faderNum)));
     }
 
 

@@ -89,7 +89,17 @@
          <columns>
             <TableColumn id="lineNumCol" fx:id="cueColumn" maxWidth="128.0" minWidth="32.0" prefWidth="64.0" text="#" />
             <TableColumn id="lines" fx:id="lineColumn" minWidth="320.0" sortable="false" text="Lines" />
-            <TableColumn id="faders" fx:id="faderColumn" maxWidth="320.0" minWidth="64.0" prefWidth="128.0" sortable="false" text="Faders Changed" />
+            <TableColumn id="faders" fx:id="faderColumn" maxWidth="320.0" minWidth="64.0" prefWidth="128.0" sortable="false" text="DCAs">
+               <columns>
+                  <TableColumn fx:id="dca1Col" prefWidth="75.0" text="1" />
+                  <TableColumn fx:id="dca2Col" prefWidth="75.0" text="2" />
+                  <TableColumn fx:id="dca3Col" prefWidth="75.0" text="3" />
+                  <TableColumn fx:id="dca4Col" prefWidth="75.0" text="4" />
+                  <TableColumn fx:id="dca5Col" prefWidth="75.0" text="5" />
+                  <TableColumn fx:id="dca6Col" prefWidth="75.0" text="6" />
+                  <TableColumn fx:id="dca7Col" prefWidth="75.0" text="7" />
+                  <TableColumn fx:id="dca8Col" prefWidth="75.0" text="8" />
+               </columns></TableColumn>
          </columns>
          <VBox.margin>
             <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
