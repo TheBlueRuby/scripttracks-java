@@ -38,11 +38,11 @@ public class ScriptLine {
     }
 
     public ScriptLine(String cue) {
-        this(cue, "");
+        this(cue, "Lorem Ipsum...");
     }
 
     public ScriptLine() {
-        this("");
+        this("Cue Name");
     }
 
     public String logString() {

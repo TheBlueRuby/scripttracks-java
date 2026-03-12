@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ChoiceBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextArea?>
@@ -8,13 +9,12 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-
 <VBox alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" spacing="20.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="xyz.avi.scripttracks.ui.EditRowController">
    <children>
       <HBox alignment="CENTER" prefWidth="200.0" spacing="20.0">
          <children>
             <Label alignment="CENTER" text="Cue" textAlignment="CENTER" />
-            <TextField HBox.hgrow="ALWAYS" fx:id="cueTextbox" />
+            <TextField fx:id="cueTextbox" HBox.hgrow="ALWAYS" />
          </children>
          <VBox.margin>
             <Insets />
@@ -23,7 +23,7 @@
       <VBox prefWidth="100.0" spacing="5.0">
          <children>
             <Label text="Line" />
-            <TextArea prefHeight="200.0" prefWidth="200.0" fx:id="lineTextbox" />
+            <TextArea fx:id="lineTextbox" prefHeight="200.0" prefWidth="200.0" />
          </children>
       </VBox>
       <VBox prefWidth="100.0" spacing="5.0">
@@ -31,18 +31,19 @@
             <Label text="Faders" />
             <HBox prefWidth="200.0" spacing="20.0">
                <children>
-                  <ChoiceBox prefWidth="150.0" fx:id="faderDropdown1"/>
-                  <ChoiceBox prefWidth="150.0" fx:id="faderDropdown2"/>
-                  <ChoiceBox prefWidth="150.0" fx:id="faderDropdown3"/>
-                  <ChoiceBox prefWidth="150.0" fx:id="faderDropdown4"/>
-                  <ChoiceBox prefWidth="150.0" fx:id="faderDropdown5"/>
-                  <ChoiceBox prefWidth="150.0" fx:id="faderDropdown6"/>
-                  <ChoiceBox prefWidth="150.0" fx:id="faderDropdown7"/>
-                  <ChoiceBox prefWidth="150.0" fx:id="faderDropdown8"/>
+                  <ChoiceBox fx:id="faderDropdown1" prefWidth="150.0" />
+                  <ChoiceBox fx:id="faderDropdown2" prefWidth="150.0" />
+                  <ChoiceBox fx:id="faderDropdown3" prefWidth="150.0" />
+                  <ChoiceBox fx:id="faderDropdown4" prefWidth="150.0" />
+                  <ChoiceBox fx:id="faderDropdown5" prefWidth="150.0" />
+                  <ChoiceBox fx:id="faderDropdown6" prefWidth="150.0" />
+                  <ChoiceBox fx:id="faderDropdown7" prefWidth="150.0" />
+                  <ChoiceBox fx:id="faderDropdown8" prefWidth="150.0" />
                </children>
             </HBox>
          </children>
       </VBox>
+      <Button fx:id="submitButton" mnemonicParsing="false" onAction="#submit" text="Submit" textAlignment="CENTER" />
    </children>
    <padding>
       <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />

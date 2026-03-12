@@ -113,7 +113,9 @@ public class TableViewController implements Initializable {
         System.out.println("Insert");
         ScriptTable appTable = App.getAppScriptTable();
         appTable.add(new ScriptLine());
-        scriptTable.getSelectionModel().select(appTable.size(), lineColumn);
+        App.setAppScriptTable(appTable);
+        refreshTable();
+        scriptTable.getSelectionModel().clearAndSelect(appTable.size() - 1);
         editRow();
 
     }
@@ -123,10 +125,15 @@ public class TableViewController implements Initializable {
 
     @FXML
     public void editRow() {
+        refreshTable();
         ScriptLine currItem = scriptTable.getSelectionModel().getSelectedItem();
         System.out.println("Editing: " + currItem);
         try {
-            App.showModal("EditRow", root.getScene().getWindow(), currItem);
+            EditRowController controller = (EditRowController)App.showModal("EditRow", root.getScene().getWindow(), currItem);
+            ScriptTable appTable = App.getAppScriptTable();
+            appTable.set(appTable.indexOf(currItem), controller.getModalItem());
+            App.setAppScriptTable(appTable);
+
         } catch (IOException ex) {
             System.getLogger(TableViewController.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
         }
