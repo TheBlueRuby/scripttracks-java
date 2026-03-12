@@ -5,6 +5,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.stage.Stage;
 import xyz.avi.scripttracks.types.FaderState;
 import xyz.avi.scripttracks.types.IModalController;
 import xyz.avi.scripttracks.types.ScriptLine;
@@ -70,5 +71,10 @@ public class EditRowController implements IModalController<ScriptLine> {
     @FXML
     public void submit() {
         System.out.println("Submit");
+
+        //TODO: update item from fields
+
+        Stage stage = (Stage) submitButton.getScene().getWindow();
+        stage.close();
     }
 }
