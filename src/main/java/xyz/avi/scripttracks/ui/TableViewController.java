@@ -224,6 +224,8 @@ public class TableViewController implements Initializable {
     private TableColumn<ScriptLine, String> dca7Col;
     @FXML
     private TableColumn<ScriptLine, String> dca8Col;
+    @FXML
+    private TableColumn<ScriptLine, String> bandCol;
 
     public ObservableList<ScriptLine> scriptList = FXCollections.observableArrayList(App.getAppScriptTable());
 

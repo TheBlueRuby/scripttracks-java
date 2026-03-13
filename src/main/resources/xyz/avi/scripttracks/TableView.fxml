@@ -101,6 +101,7 @@
                   <TableColumn fx:id="dca6Col" prefWidth="75.0" sortable="false" text="6" />
                   <TableColumn fx:id="dca7Col" prefWidth="75.0" sortable="false" text="7" />
                   <TableColumn fx:id="dca8Col" prefWidth="75.0" sortable="false" text="8" />
+                  <TableColumn fx:id="BandCol" prefWidth="75.0" sortable="false" text="Band" />
                </columns></TableColumn>
          </columns>
          <VBox.margin>
