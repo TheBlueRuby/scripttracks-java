@@ -32,7 +32,7 @@ public enum FaderState {
             case MOVE_DOWN -> val = "D";
             case LEAD_LEVEL -> val = "L";
             case ENS_LEVEL -> val = "E";
-            case SPEECH_LEVEL -> val = "s";
+            case SPEECH_LEVEL -> val = "S";
             case CUT -> val = "X";
             default -> throw new AssertionError();
         }
