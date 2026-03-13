@@ -51,7 +51,6 @@ public class FileIO {
                 String lineContents = getTagValue("line", element);
                 String notes = getTagValue("notes", element);
 
-
                 Element faderListNode = (Element) element.getElementsByTagName("faderList").item(0);
                 NodeList faderNodeList = faderListNode.getElementsByTagName("fader");
                 FaderList faders = readFaders(faderNodeList);
@@ -91,7 +90,7 @@ public class FileIO {
                 continue;
             }
 
-            FaderState currFaderState = FaderState.fromString(faderNode.getChildNodes().item(0).getNodeValue());
+            FaderState currFaderState = FaderState.valueOf(faderNode.getChildNodes().item(0).getNodeValue());
             faders.numSetFader(faderIndex, currFaderState);
         }
 
@@ -130,7 +129,7 @@ public class FileIO {
                     faderElement.setAttribute("id", String.valueOf(i));
 
                     FaderState fader = line.getFaders().numGetFader(i);
-                    faderElement.appendChild(doc.createTextNode(fader.asString()));
+                    faderElement.appendChild(doc.createTextNode(fader.toString()));
 
                     faderListElement.appendChild(faderElement);
                 }

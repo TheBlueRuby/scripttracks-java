@@ -7,14 +7,14 @@
         <line>Edit Test Line 1</line>
         <notes />
         <faderList>
-            <fader id="1">L</fader>
-            <fader id="2">E</fader>
-            <fader id="3">E</fader>
-            <fader id="4">I</fader>
-            <fader id="5">I</fader>
-            <fader id="6">I</fader>
-            <fader id="7">I</fader>
-            <fader id="8">I</fader>
+            <fader id="1">LEAD_LEVEL</fader>
+            <fader id="2">ENS_LEVEL</fader>
+            <fader id="3">ENS_LEVEL</fader>
+            <fader id="4">IDLE</fader>
+            <fader id="5">IDLE</fader>
+            <fader id="6">IDLE</fader>
+            <fader id="7">IDLE</fader>
+            <fader id="8">IDLE</fader>
         </faderList>
     </scriptline>
     <scriptline>
@@ -24,14 +24,14 @@
         <line>Test Line 2</line>
         <notes>Notes Test</notes>
         <faderList>
-            <fader id="1">D</fader>
-            <fader id="2">U</fader>
-            <fader id="3">I</fader>
-            <fader id="4">D</fader>
-            <fader id="5">D</fader>
-            <fader id="6">I</fader>
-            <fader id="7">U</fader>
-            <fader id="8">D</fader>
+            <fader id="1">MOVE_DOWN</fader>
+            <fader id="2">MOVE_UP</fader>
+            <fader id="3">IDLE</fader>
+            <fader id="4">MOVE_DOWN</fader>
+            <fader id="5">MOVE_DOWN</fader>
+            <fader id="6">IDLE</fader>
+            <fader id="7">MOVE_UP</fader>
+            <fader id="8">MOVE_DOWN</fader>
         </faderList>
     </scriptline>
     <scriptline>
@@ -41,14 +41,14 @@
         <line>Test Line 3</line>
         <notes />
         <faderList>
-            <fader id="1">X</fader>
-            <fader id="2">X</fader>
-            <fader id="3">X</fader>
-            <fader id="4">X</fader>
-            <fader id="5">X</fader>
-            <fader id="6">X</fader>
-            <fader id="7">X</fader>
-            <fader id="8">X</fader>
+            <fader id="1">CUT</fader>
+            <fader id="2">CUT</fader>
+            <fader id="3">CUT</fader>
+            <fader id="4">CUT</fader>
+            <fader id="5">CUT</fader>
+            <fader id="6">CUT</fader>
+            <fader id="7">CUT</fader>
+            <fader id="8">CUT</fader>
         </faderList>
     </scriptline>
     <scriptline>
@@ -58,14 +58,14 @@
         <line>Test Line 4</line>
         <notes />
         <faderList>
-            <fader id="1">I</fader>
-            <fader id="2">I</fader>
-            <fader id="3">I</fader>
-            <fader id="4">I</fader>
-            <fader id="5">I</fader>
-            <fader id="6">I</fader>
-            <fader id="7">I</fader>
-            <fader id="8">I</fader>
+            <fader id="1">IDLE</fader>
+            <fader id="2">IDLE</fader>
+            <fader id="3">IDLE</fader>
+            <fader id="4">IDLE</fader>
+            <fader id="5">IDLE</fader>
+            <fader id="6">IDLE</fader>
+            <fader id="7">IDLE</fader>
+            <fader id="8">IDLE</fader>
         </faderList>
     </scriptline>
 </scripttable>
