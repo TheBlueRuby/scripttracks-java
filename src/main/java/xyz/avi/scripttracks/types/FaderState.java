@@ -4,16 +4,22 @@ public enum FaderState {
     IDLE,
     MOVE_UP,
     MOVE_DOWN,
+    LEAD_LEVEL,
+    ENS_LEVEL,
+    SPEECH_LEVEL,
     CUT;
 
     public static FaderState fromString(String stateStr) {
         FaderState val;
         switch (stateStr) {
-            case "I" -> val = FaderState.IDLE;
-            case "U" -> val = FaderState.MOVE_UP;
-            case "D" -> val = FaderState.MOVE_DOWN;
-            case "X" -> val = FaderState.CUT;
-            default -> val = FaderState.IDLE;
+            case "I" -> val = IDLE;
+            case "U" -> val = MOVE_UP;
+            case "D" -> val = MOVE_DOWN;
+            case "L" -> val = LEAD_LEVEL;
+            case "E" -> val = ENS_LEVEL;
+            case "S" -> val = SPEECH_LEVEL;
+            case "X" -> val = CUT;
+            default  -> val = IDLE;
         }
         return val;
     }
@@ -21,10 +27,13 @@ public enum FaderState {
     public String asString() {
         String val;
         switch (this) {
-            case FaderState.IDLE -> val = "I";
-            case FaderState.MOVE_UP -> val = "U";
-            case FaderState.MOVE_DOWN -> val = "D";
-            case FaderState.CUT -> val = "X";
+            case IDLE -> val = "I";
+            case MOVE_UP -> val = "U";
+            case MOVE_DOWN -> val = "D";
+            case LEAD_LEVEL -> val = "L";
+            case ENS_LEVEL -> val = "E";
+            case SPEECH_LEVEL -> val = "s";
+            case CUT -> val = "X";
             default -> throw new AssertionError();
         }
         return val;
@@ -33,10 +42,13 @@ public enum FaderState {
     public String dispString() {
         String val;
         switch (this) {
-            case FaderState.IDLE -> val = " ";
-            case FaderState.MOVE_UP -> val = "↑";
-            case FaderState.MOVE_DOWN -> val = "↓";
-            case FaderState.CUT -> val = "X";
+            case IDLE -> val = " ";
+            case MOVE_UP -> val = "↑";
+            case MOVE_DOWN -> val = "↓";
+            case LEAD_LEVEL -> val = "^";
+            case ENS_LEVEL -> val = "&";
+            case SPEECH_LEVEL -> val = "=";
+            case CUT -> val = "✕";
             default -> throw new AssertionError();
         }
         return val;
