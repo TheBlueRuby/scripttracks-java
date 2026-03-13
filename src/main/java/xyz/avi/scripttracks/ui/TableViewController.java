@@ -34,7 +34,7 @@ public class TableViewController implements Initializable {
 
         lineColumn.maxWidthProperty().bind(scriptTable.widthProperty().multiply(0.8));
         lineColumn.prefWidthProperty().bind(scriptTable.widthProperty().multiply(0.5));
-        
+
         notesColumn.maxWidthProperty().bind(scriptTable.widthProperty().multiply(0.8));
         notesColumn.prefWidthProperty().bind(scriptTable.widthProperty().multiply(0.5));
     }
@@ -132,7 +132,8 @@ public class TableViewController implements Initializable {
         ScriptLine currItem = scriptTable.getSelectionModel().getSelectedItem();
         System.out.println("Editing: " + currItem);
         try {
-            EditRowController controller = (EditRowController)App.showModal("EditRow", root.getScene().getWindow(), currItem);
+            EditRowController controller = (EditRowController) App.showModal("EditRow", root.getScene().getWindow(),
+                    currItem, 800, 800);
             ScriptTable appTable = App.getAppScriptTable();
             appTable.set(appTable.indexOf(currItem), controller.getModalItem());
             App.setAppScriptTable(appTable);
@@ -181,7 +182,7 @@ public class TableViewController implements Initializable {
         cueColumn.setCellValueFactory(new PropertyValueFactory<>("cue"));
         lineColumn.setCellValueFactory(new PropertyValueFactory<>("lineContents"));
         notesColumn.setCellValueFactory(new PropertyValueFactory<>("notes"));
-        
+
         dca1Col.setCellValueFactory(cellData -> cellData.getValue().getFaderProp(1));
         dca2Col.setCellValueFactory(cellData -> cellData.getValue().getFaderProp(2));
         dca3Col.setCellValueFactory(cellData -> cellData.getValue().getFaderProp(3));

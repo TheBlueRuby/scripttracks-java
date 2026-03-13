@@ -18,7 +18,7 @@ public class EditRowController implements IModalController<ScriptLine> {
 
     @Override
     public void init() {
-        lineNumSpinner.setValueFactory(new IntegerSpinnerValueFactory(0, Integer.MAX_VALUE)); //TODO: unique vals
+        lineNumSpinner.setValueFactory(new IntegerSpinnerValueFactory(0, Integer.MAX_VALUE)); // TODO: unique vals
         cueTextbox.setText(currLine.getCue());
         lineTextbox.setText(currLine.getLineContents());
         notesTextbox.setText(currLine.getNotes());
@@ -35,7 +35,6 @@ public class EditRowController implements IModalController<ScriptLine> {
     public ScriptLine getModalItem() {
         return this.currLine;
     }
-
 
     @FXML
     private Spinner<Integer> lineNumSpinner;
@@ -73,16 +72,18 @@ public class EditRowController implements IModalController<ScriptLine> {
         faderDropdown7.getItems().addAll(FaderState.values());
         faderDropdown8.getItems().addAll(FaderState.values());
 
-        faderDropdown1.getSelectionModel().selectFirst();
-        faderDropdown2.getSelectionModel().selectFirst();
-        faderDropdown3.getSelectionModel().selectFirst();
-        faderDropdown4.getSelectionModel().selectFirst();
-        faderDropdown5.getSelectionModel().selectFirst();
-        faderDropdown6.getSelectionModel().selectFirst();
-        faderDropdown7.getSelectionModel().selectFirst();
-        faderDropdown8.getSelectionModel().selectFirst();
+        FaderList faderStates = currLine.getFaders();
+
+        faderDropdown1.getSelectionModel().select(faderStates.numGetFader(1));
+        faderDropdown2.getSelectionModel().select(faderStates.numGetFader(2));
+        faderDropdown3.getSelectionModel().select(faderStates.numGetFader(3));
+        faderDropdown4.getSelectionModel().select(faderStates.numGetFader(4));
+        faderDropdown5.getSelectionModel().select(faderStates.numGetFader(5));
+        faderDropdown6.getSelectionModel().select(faderStates.numGetFader(6));
+        faderDropdown7.getSelectionModel().select(faderStates.numGetFader(7));
+        faderDropdown8.getSelectionModel().select(faderStates.numGetFader(8));
     }
-    
+
     @FXML
     private Button submitButton;
 
@@ -91,18 +92,19 @@ public class EditRowController implements IModalController<ScriptLine> {
         System.out.println("Submit");
 
         FaderState[] faderStates = {
-            faderDropdown1.getSelectionModel().getSelectedItem(),
-            faderDropdown2.getSelectionModel().getSelectedItem(),
-            faderDropdown3.getSelectionModel().getSelectedItem(),
-            faderDropdown4.getSelectionModel().getSelectedItem(),
-            faderDropdown5.getSelectionModel().getSelectedItem(),
-            faderDropdown6.getSelectionModel().getSelectedItem(),
-            faderDropdown7.getSelectionModel().getSelectedItem(),
-            faderDropdown8.getSelectionModel().getSelectedItem()
+                faderDropdown1.getSelectionModel().getSelectedItem(),
+                faderDropdown2.getSelectionModel().getSelectedItem(),
+                faderDropdown3.getSelectionModel().getSelectedItem(),
+                faderDropdown4.getSelectionModel().getSelectedItem(),
+                faderDropdown5.getSelectionModel().getSelectedItem(),
+                faderDropdown6.getSelectionModel().getSelectedItem(),
+                faderDropdown7.getSelectionModel().getSelectedItem(),
+                faderDropdown8.getSelectionModel().getSelectedItem()
         };
 
         FaderList faders = new FaderList(faderStates);
-        this.currLine = new ScriptLine(currLine.getId(), cueTextbox.getText(), lineNumSpinner.getValue(), lineTextbox.getText(), notesTextbox.getText(), faders);
+        this.currLine = new ScriptLine(currLine.getId(), cueTextbox.getText(), lineNumSpinner.getValue(),
+                lineTextbox.getText(), notesTextbox.getText(), faders);
 
         Stage stage = (Stage) submitButton.getScene().getWindow();
         stage.close();
