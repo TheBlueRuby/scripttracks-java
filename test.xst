@@ -6,7 +6,16 @@
         <cue>1</cue>
         <line>Edit Test Line 1</line>
         <notes />
-        <faders>LEEIIIII</faders>
+        <faderList>
+            <fader id="1">L</fader>
+            <fader id="2">E</fader>
+            <fader id="3">E</fader>
+            <fader id="4">I</fader>
+            <fader id="5">I</fader>
+            <fader id="6">I</fader>
+            <fader id="7">I</fader>
+            <fader id="8">I</fader>
+        </faderList>
     </scriptline>
     <scriptline>
         <id>f7071220-137f-41e8-a009-31066ddf5869</id>
@@ -14,7 +23,16 @@
         <cue>1</cue>
         <line>Test Line 2</line>
         <notes>Notes Test</notes>
-        <faders>DUIDDIUD</faders>
+        <faderList>
+            <fader id="1">D</fader>
+            <fader id="2">U</fader>
+            <fader id="3">I</fader>
+            <fader id="4">D</fader>
+            <fader id="5">D</fader>
+            <fader id="6">I</fader>
+            <fader id="7">U</fader>
+            <fader id="8">D</fader>
+        </faderList>
     </scriptline>
     <scriptline>
         <id>a3e94ed8-b855-4985-9b1a-1dc585d47397</id>
@@ -22,7 +40,16 @@
         <cue>3</cue>
         <line>Test Line 3</line>
         <notes />
-        <faders>XXXXXXXX</faders>
+        <faderList>
+            <fader id="1">X</fader>
+            <fader id="2">X</fader>
+            <fader id="3">X</fader>
+            <fader id="4">X</fader>
+            <fader id="5">X</fader>
+            <fader id="6">X</fader>
+            <fader id="7">X</fader>
+            <fader id="8">X</fader>
+        </faderList>
     </scriptline>
     <scriptline>
         <id>184f99c3-a457-4bea-8b6a-d00bd964d0c1</id>
@@ -30,6 +57,15 @@
         <cue>4</cue>
         <line>Test Line 4</line>
         <notes />
-        <faders>IIIIIIII</faders>
+        <faderList>
+            <fader id="1">I</fader>
+            <fader id="2">I</fader>
+            <fader id="3">I</fader>
+            <fader id="4">I</fader>
+            <fader id="5">I</fader>
+            <fader id="6">I</fader>
+            <fader id="7">I</fader>
+            <fader id="8">I</fader>
+        </faderList>
     </scriptline>
 </scripttable>

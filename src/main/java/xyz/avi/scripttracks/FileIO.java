@@ -16,6 +16,8 @@ import org.w3c.dom.Element;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
+import xyz.avi.scripttracks.types.FaderList;
+import xyz.avi.scripttracks.types.FaderState;
 import xyz.avi.scripttracks.types.ScriptLine;
 import xyz.avi.scripttracks.types.ScriptTable;
 
@@ -33,30 +35,33 @@ public class FileIO {
             NodeList nList = doc.getElementsByTagName("scriptline");
             for (int i = 0; i < nList.getLength(); i++) {
                 Node node = nList.item(i);
-                if (node.getNodeType() == Node.ELEMENT_NODE) {
-                    Element element = (Element) node;
-
-                    UUID id = UUID.fromString(getTagValue("id", element));
-                    int number;
-                    try {
-                        number = Integer.parseInt(getTagValue("num", element));
-                    } catch (NumberFormatException e) {
-                        number = -1;
-                    }
-                    String cue = getTagValue("cue", element);
-                    String lineContents = getTagValue("line", element);
-                    String notes = getTagValue("notes", element);
-                    String faders = getTagValue("faders", element);
-
-                    ScriptLine line;
-                    if ("".equals(faders) || faders == null) {
-                        line = new ScriptLine(id, cue, number, lineContents, notes);
-                    } else {
-                        line = new ScriptLine(id, cue, number, lineContents, notes, faders);
-                    }
-
-                    table.add(line);
+                if (node.getNodeType() != Node.ELEMENT_NODE) {
+                    continue;
                 }
+                Element element = (Element) node;
+
+                UUID id = UUID.fromString(getTagValue("id", element));
+                int number;
+                try {
+                    number = Integer.parseInt(getTagValue("num", element));
+                } catch (NumberFormatException e) {
+                    number = -1;
+                }
+                String cue = getTagValue("cue", element);
+                String lineContents = getTagValue("line", element);
+                String notes = getTagValue("notes", element);
+
+
+                Element faderListNode = (Element) element.getElementsByTagName("faderList").item(0);
+                NodeList faderNodeList = faderListNode.getElementsByTagName("fader");
+                FaderList faders = readFaders(faderNodeList);
+
+                ScriptLine line;
+
+                line = new ScriptLine(id, cue, number, lineContents, notes, faders);
+
+                table.add(line);
+
             }
 
         } catch (Exception e) {
@@ -67,6 +72,30 @@ public class FileIO {
             }
         }
         return table;
+    }
+
+    public static FaderList readFaders(NodeList faderNodeList) {
+        FaderList faders = new FaderList();
+
+        for (int j = 0; j < faderNodeList.getLength(); j++) {
+            Node faderNode = faderNodeList.item(j);
+
+            Element faderElement = (Element) faderNode;
+
+            System.out.println(faderNode);
+
+            int faderIndex = Integer.parseInt(faderElement.getAttribute("id"));
+            System.out.println(faderIndex);
+
+            if (faderIndex <= 0 || faderIndex > 8) {
+                continue;
+            }
+
+            FaderState currFaderState = FaderState.fromString(faderNode.getChildNodes().item(0).getNodeValue());
+            faders.numSetFader(faderIndex, currFaderState);
+        }
+
+        return faders;
     }
 
     public static void saveFile(ScriptTable table, Path path) {
@@ -91,19 +120,27 @@ public class FileIO {
 
                 Element lineElement = doc.createElement("line");
                 lineElement.appendChild(doc.createTextNode(line.getLineContents()));
-                
+
                 Element notesElement = doc.createElement("notes");
                 notesElement.appendChild(doc.createTextNode(line.getNotes()));
 
-                Element faderElement = doc.createElement("faders");
-                faderElement.appendChild(doc.createTextNode(line.getFaders().toString()));
+                Element faderListElement = doc.createElement("faderList");
+                for (int i = 1; i <= 8; i++) {
+                    Element faderElement = doc.createElement("fader");
+                    faderElement.setAttribute("id", String.valueOf(i));
+
+                    FaderState fader = line.getFaders().numGetFader(i);
+                    faderElement.appendChild(doc.createTextNode(fader.asString()));
+
+                    faderListElement.appendChild(faderElement);
+                }
 
                 itemElement.appendChild(idElement);
                 itemElement.appendChild(numElement);
                 itemElement.appendChild(cueElement);
                 itemElement.appendChild(lineElement);
                 itemElement.appendChild(notesElement);
-                itemElement.appendChild(faderElement);
+                itemElement.appendChild(faderListElement);
                 root.appendChild(itemElement);
             }
             doc.appendChild(root);
