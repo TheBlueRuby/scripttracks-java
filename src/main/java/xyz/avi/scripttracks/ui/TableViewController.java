@@ -33,7 +33,10 @@ public class TableViewController implements Initializable {
         initTable();
 
         lineColumn.maxWidthProperty().bind(scriptTable.widthProperty().multiply(0.8));
-        lineColumn.prefWidthProperty().bind(scriptTable.widthProperty().multiply(0.8));
+        lineColumn.prefWidthProperty().bind(scriptTable.widthProperty().multiply(0.5));
+        
+        notesColumn.maxWidthProperty().bind(scriptTable.widthProperty().multiply(0.8));
+        notesColumn.prefWidthProperty().bind(scriptTable.widthProperty().multiply(0.5));
     }
 
     // -------- Menu --------
@@ -64,7 +67,7 @@ public class TableViewController implements Initializable {
     private MenuItem menuFileSave;
 
     @FXML
-    public void saveFile() {// TODO: impl
+    public void saveFile() {
         System.out.println("Save File...");
         if (App.getCurrentFile() == null) {
             saveFileAs();
@@ -77,7 +80,7 @@ public class TableViewController implements Initializable {
     private MenuItem menuFileSaveAs;
 
     @FXML
-    public void saveFileAs() {// TODO: impl
+    public void saveFileAs() {
         System.out.println("Save File As...");
 
         Stage stage = (Stage) root.getScene().getWindow();
