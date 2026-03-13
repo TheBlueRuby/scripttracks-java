@@ -37,15 +37,22 @@ public class FileIO {
                     Element element = (Element) node;
 
                     UUID id = UUID.fromString(getTagValue("id", element));
+                    int number;
+                    try {
+                        number = Integer.parseInt(getTagValue("num", element));
+                    } catch (NumberFormatException e) {
+                        number = -1;
+                    }
                     String cue = getTagValue("cue", element);
                     String lineContents = getTagValue("line", element);
+                    String notes = getTagValue("notes", element);
                     String faders = getTagValue("faders", element);
 
                     ScriptLine line;
                     if ("".equals(faders) || faders == null) {
-                        line = new ScriptLine(id, cue, lineContents);
+                        line = new ScriptLine(id, cue, number, lineContents, notes);
                     } else {
-                        line = new ScriptLine(id, cue, lineContents, faders);
+                        line = new ScriptLine(id, cue, number, lineContents, notes, faders);
                     }
 
                     table.add(line);
@@ -76,18 +83,26 @@ public class FileIO {
                 Element idElement = doc.createElement("id");
                 idElement.appendChild(doc.createTextNode(line.getId().toString()));
 
+                Element numElement = doc.createElement("num");
+                numElement.appendChild(doc.createTextNode(String.valueOf(line.getLineNumber())));
+
                 Element cueElement = doc.createElement("cue");
                 cueElement.appendChild(doc.createTextNode(line.getCue()));
 
                 Element lineElement = doc.createElement("line");
                 lineElement.appendChild(doc.createTextNode(line.getLineContents()));
+                
+                Element notesElement = doc.createElement("notes");
+                notesElement.appendChild(doc.createTextNode(line.getNotes()));
 
                 Element faderElement = doc.createElement("faders");
                 faderElement.appendChild(doc.createTextNode(line.getFaders().toString()));
 
                 itemElement.appendChild(idElement);
+                itemElement.appendChild(numElement);
                 itemElement.appendChild(cueElement);
                 itemElement.appendChild(lineElement);
+                itemElement.appendChild(notesElement);
                 itemElement.appendChild(faderElement);
                 root.appendChild(itemElement);
             }

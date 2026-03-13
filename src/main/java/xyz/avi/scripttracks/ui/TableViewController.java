@@ -174,8 +174,10 @@ public class TableViewController implements Initializable {
     // -------- Table --------
 
     private void initTable() {
+        numColumn.setCellValueFactory(new PropertyValueFactory<>("lineNumber"));
         cueColumn.setCellValueFactory(new PropertyValueFactory<>("cue"));
         lineColumn.setCellValueFactory(new PropertyValueFactory<>("lineContents"));
+        notesColumn.setCellValueFactory(new PropertyValueFactory<>("notes"));
         
         dca1Col.setCellValueFactory(cellData -> cellData.getValue().getFaderProp(1));
         dca2Col.setCellValueFactory(cellData -> cellData.getValue().getFaderProp(2));
@@ -192,9 +194,13 @@ public class TableViewController implements Initializable {
     @FXML
     private TableView<ScriptLine> scriptTable;
     @FXML
+    private TableColumn<ScriptLine, Integer> numColumn;
+    @FXML
     private TableColumn<ScriptLine, String> cueColumn;
     @FXML
     private TableColumn<ScriptLine, String> lineColumn;
+    @FXML
+    private TableColumn<ScriptLine, String> notesColumn;
 
     @FXML
     private TableColumn<ScriptLine, FaderList> faderColumn;

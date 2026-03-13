@@ -2,26 +2,34 @@
 <scripttable>
     <scriptline>
         <id>96ac4304-b380-414b-a5da-9635bd1a4bdb</id>
+        <num>1</num>
         <cue>1</cue>
-        <line>File Load Test Line 1</line>
-        <faders>UIIIIIII</faders>
-    </scriptline>
-    <scriptline>
-        <id>f7071220-137f-41e8-a009-31066ddf5869</id>
-        <cue>2</cue>
-        <line>Test Line 2</line>
+        <line>Edit Test Line 1</line>
+        <notes />
         <faders>IIIIIIII</faders>
     </scriptline>
     <scriptline>
-        <id>a3e94ed8-b855-4985-9b1a-1dc585d47397</id>
-        <cue>3</cue>
-        <line>Test Line 3</line>
+        <id>f7071220-137f-41e8-a009-31066ddf5869</id>
+        <num>2</num>
+        <cue>1</cue>
+        <line>Test Line 2</line>
+        <notes>Notes Test</notes>
         <faders>DUIDDIUD</faders>
     </scriptline>
     <scriptline>
+        <id>a3e94ed8-b855-4985-9b1a-1dc585d47397</id>
+        <num>3</num>
+        <cue>3</cue>
+        <line>Test Line 3</line>
+        <notes />
+        <faders>XXXXXXXX</faders>
+    </scriptline>
+    <scriptline>
         <id>184f99c3-a457-4bea-8b6a-d00bd964d0c1</id>
+        <num>4</num>
         <cue>4</cue>
         <line>Test Line 4</line>
-        <faders>XXXXXXXX</faders>
+        <notes />
+        <faders>IIIIIIII</faders>
     </scriptline>
 </scripttable>

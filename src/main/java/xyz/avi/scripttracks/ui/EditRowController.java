@@ -3,6 +3,8 @@ package xyz.avi.scripttracks.ui;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
+import javafx.scene.control.Spinner;
+import javafx.scene.control.SpinnerValueFactory.IntegerSpinnerValueFactory;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
@@ -16,8 +18,10 @@ public class EditRowController implements IModalController<ScriptLine> {
 
     @Override
     public void init() {
+        lineNumSpinner.setValueFactory(new IntegerSpinnerValueFactory(0, Integer.MAX_VALUE)); //TODO: unique vals
         cueTextbox.setText(currLine.getCue());
         lineTextbox.setText(currLine.getLineContents());
+        notesTextbox.setText(currLine.getNotes());
         initDropdowns();
     }
 
@@ -34,9 +38,13 @@ public class EditRowController implements IModalController<ScriptLine> {
 
 
     @FXML
+    private Spinner<Integer> lineNumSpinner;
+    @FXML
     private TextField cueTextbox;
     @FXML
     private TextArea lineTextbox;
+    @FXML
+    private TextArea notesTextbox;
 
     @FXML
     private ChoiceBox<FaderState> faderDropdown1;
@@ -94,7 +102,7 @@ public class EditRowController implements IModalController<ScriptLine> {
         };
 
         FaderList faders = new FaderList(faderStates);
-        this.currLine = new ScriptLine(currLine.getId(), cueTextbox.getText(), lineTextbox.getText(), faders);
+        this.currLine = new ScriptLine(currLine.getId(), cueTextbox.getText(), lineNumSpinner.getValue(), lineTextbox.getText(), notesTextbox.getText(), faders);
 
         Stage stage = (Stage) submitButton.getScene().getWindow();
         stage.close();
