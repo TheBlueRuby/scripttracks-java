@@ -18,7 +18,8 @@ public class EditRowController implements IModalController<ScriptLine> {
 
     @Override
     public void init() {
-        lineNumSpinner.setValueFactory(new IntegerSpinnerValueFactory(0, Integer.MAX_VALUE)); // TODO: unique vals
+        lineNumSpinner.setValueFactory(new IntegerSpinnerValueFactory(0, Integer.MAX_VALUE)); // TODO: unique
+        lineNumSpinner.getValueFactory().setValue(currLine.getLineNumber()); 
         cueTextbox.setText(currLine.getCue());
         lineTextbox.setText(currLine.getLineContents());
         notesTextbox.setText(currLine.getNotes());
