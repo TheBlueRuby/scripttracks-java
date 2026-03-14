@@ -83,7 +83,13 @@ public class FileIO {
 
             System.out.println(faderNode);
 
-            int faderIndex = Integer.parseInt(faderElement.getAttribute("id"));
+            String id = faderElement.getAttribute("id");
+            if (id == "band") {
+                //TODO: impl band fader
+                continue;
+            }
+
+            int faderIndex = Integer.parseInt(id);
             System.out.println(faderIndex);
 
             if (faderIndex <= 0 || faderIndex > 8) {
@@ -133,6 +139,15 @@ public class FileIO {
 
                     faderListElement.appendChild(faderElement);
                 }
+                
+                Element bandFaderElem = doc.createElement("fader");
+                bandFaderElem.setAttribute("id", "band");
+                
+                //TOOD: impl
+                // FaderState fader = line.getFaders().getBandFader();
+                // bandFaderElem.appendChild(doc.createTextNode(fader.toString()));
+
+                faderListElement.appendChild(bandFaderElem);
 
                 itemElement.appendChild(idElement);
                 itemElement.appendChild(numElement);
