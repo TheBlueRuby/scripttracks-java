@@ -4,71 +4,96 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ChoiceBox?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Slider?>
 <?import javafx.scene.control.Spinner?>
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="800.0" spacing="20.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="xyz.avi.scripttracks.ui.EditRowController">
-   <children>
-      <HBox alignment="CENTER_LEFT" prefWidth="200.0" spacing="20.0">
-         <children>
-            <Label alignment="CENTER" text="Line Number" textAlignment="CENTER" />
-            <Spinner fx:id="lineNumSpinner" editable="true" maxWidth="1.7976931348623157E308" HBox.hgrow="ALWAYS" />
-         </children>
-      </HBox>
-      <HBox alignment="CENTER" prefWidth="200.0" spacing="20.0">
-         <children>
-            <Label alignment="CENTER" text="Cue" textAlignment="CENTER" />
-            <TextField fx:id="cueTextbox" HBox.hgrow="ALWAYS" />
-         </children>
-         <VBox.margin>
-            <Insets />
-         </VBox.margin>
-      </HBox>
-      <VBox prefWidth="100.0" spacing="5.0">
-         <children>
-            <Label text="Line" />
-            <TextArea fx:id="lineTextbox" prefHeight="320.0" prefWidth="200.0" />
-         </children>
-      </VBox>
-      <VBox prefWidth="100.0" spacing="5.0">
-         <children>
-            <Label text="Notes" />
-            <TextArea fx:id="notesTextbox" prefHeight="200.0" prefWidth="200.0" />
-         </children>
-      </VBox>
-      <VBox prefWidth="100.0" spacing="5.0">
-         <children>
-            <Label text="Faders" />
-            <VBox alignment="CENTER" spacing="20.0">
-               <children>
-                  <HBox alignment="CENTER" prefWidth="200.0" spacing="20.0">
-                     <children>
-                        <Label text="1-4" />
-                        <ChoiceBox fx:id="faderDropdown1" prefWidth="150.0" />
-                        <ChoiceBox fx:id="faderDropdown2" prefWidth="150.0" />
-                        <ChoiceBox fx:id="faderDropdown3" prefWidth="150.0" />
-                        <ChoiceBox fx:id="faderDropdown4" prefWidth="150.0" />
-                     </children>
-                  </HBox>
-                  <HBox alignment="CENTER" prefWidth="200.0" spacing="20.0">
-                     <children>
-                        <Label text="5-8" />
-                        <ChoiceBox fx:id="faderDropdown8" prefWidth="150.0" />
-                        <ChoiceBox fx:id="faderDropdown5" prefWidth="150.0" />
-                        <ChoiceBox fx:id="faderDropdown6" prefWidth="150.0" />
-                        <ChoiceBox fx:id="faderDropdown7" prefWidth="150.0" />
-                     </children>
-                  </HBox>
-               </children>
-            </VBox>
-         </children>
-      </VBox>
-      <Button fx:id="submitButton" alignment="CENTER" mnemonicParsing="false" onAction="#submit" text="Submit" textAlignment="CENTER" />
-   </children>
-   <padding>
-      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-   </padding>
-</VBox>
+<HBox alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="960.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="xyz.avi.scripttracks.ui.EditRowController">
+   <VBox alignment="TOP_CENTER" prefWidth="640.0" spacing="20.0" HBox.hgrow="ALWAYS">
+      <children>
+         <HBox alignment="CENTER_LEFT" spacing="20.0">
+            <children>
+               <Label alignment="CENTER" text="Line Number" textAlignment="CENTER" />
+               <Spinner fx:id="lineNumSpinner" editable="true" maxWidth="1.7976931348623157E308" HBox.hgrow="ALWAYS" />
+            </children>
+         </HBox>
+         <HBox alignment="CENTER" spacing="20.0">
+            <children>
+               <Label alignment="CENTER" text="Cue" textAlignment="CENTER" />
+               <TextField fx:id="cueTextbox" HBox.hgrow="ALWAYS" />
+            </children>
+            <VBox.margin>
+               <Insets />
+            </VBox.margin>
+         </HBox>
+         <VBox spacing="5.0">
+            <children>
+               <Label text="Line" />
+               <TextArea fx:id="lineTextbox" prefHeight="320.0" prefWidth="200.0" />
+            </children>
+         </VBox>
+         <VBox spacing="5.0">
+            <children>
+               <Label text="Notes" />
+               <TextArea fx:id="notesTextbox" prefHeight="200.0" prefWidth="200.0" />
+            </children>
+         </VBox>
+         <VBox spacing="5.0">
+            <children>
+               <Label text="Faders" />
+               <VBox alignment="CENTER" spacing="20.0">
+                  <children>
+                     <HBox alignment="CENTER" prefWidth="200.0" spacing="20.0">
+                        <children>
+                           <Label text="1-4" />
+                           <ChoiceBox fx:id="faderDropdown1" prefWidth="128.0" />
+                           <ChoiceBox fx:id="faderDropdown2" prefWidth="128.0" />
+                           <ChoiceBox fx:id="faderDropdown3" prefWidth="128.0" />
+                           <ChoiceBox fx:id="faderDropdown4" prefWidth="128.0" />
+                        </children>
+                     </HBox>
+                     <HBox alignment="CENTER" prefWidth="200.0" spacing="20.0">
+                        <children>
+                           <Label text="5-8" />
+                           <ChoiceBox fx:id="faderDropdown8" prefWidth="128.0" />
+                           <ChoiceBox fx:id="faderDropdown5" prefWidth="128.0" />
+                           <ChoiceBox fx:id="faderDropdown6" prefWidth="128.0" />
+                           <ChoiceBox fx:id="faderDropdown7" prefWidth="128.0" />
+                        </children>
+                     </HBox>
+                  </children>
+               </VBox>
+            </children>
+         </VBox>
+         <Button fx:id="submitButton" alignment="CENTER" mnemonicParsing="false" onAction="#submit" text="Submit" textAlignment="CENTER" />
+      </children>
+      <padding>
+         <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+      </padding>
+   </VBox>
+   <VBox alignment="CENTER" prefWidth="32.0" spacing="10.0" HBox.hgrow="ALWAYS">
+      <children>
+         <Label text="Band Volume" textAlignment="CENTER" />
+         <HBox alignment="CENTER" spacing="10.0">
+            <children>
+               <Spinner editable="true" maxWidth="96.0" />
+               <Label text="dB" />
+            </children>
+         </HBox>
+         <Slider majorTickUnit="6.0" max="10.0" min="-72.0" minorTickCount="5" orientation="VERTICAL" prefWidth="64.0" showTickLabels="true" showTickMarks="true" snapToTicks="true" VBox.vgrow="ALWAYS">
+            <VBox.margin>
+               <Insets />
+            </VBox.margin>
+            <padding>
+               <Insets left="16.0" />
+            </padding>
+         </Slider>
+      </children>
+      <padding>
+         <Insets bottom="20.0" top="20.0" />
+      </padding>
+   </VBox>
+</HBox>

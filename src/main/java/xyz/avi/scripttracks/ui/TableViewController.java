@@ -133,7 +133,7 @@ public class TableViewController implements Initializable {
         System.out.println("Editing: " + currItem);
         try {
             EditRowController controller = (EditRowController) App.showModal("EditRow", root.getScene().getWindow(),
-                    currItem, 800, 800);
+                    currItem, 960, 800);
             ScriptTable appTable = App.getAppScriptTable();
             appTable.set(appTable.indexOf(currItem), controller.getModalItem());
             App.setAppScriptTable(appTable);
