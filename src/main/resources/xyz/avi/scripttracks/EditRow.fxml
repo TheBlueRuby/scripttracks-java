@@ -83,7 +83,7 @@
                <Label text="dB" />
             </children>
          </HBox>
-         <Slider majorTickUnit="6.0" max="10.0" min="-72.0" minorTickCount="5" orientation="VERTICAL" prefWidth="64.0" showTickLabels="true" showTickMarks="true" snapToTicks="true" VBox.vgrow="ALWAYS">
+         <Slider fx:id="bandFader" majorTickUnit="2.0" max="4.0" min="-10.0" minorTickCount="3" orientation="VERTICAL" prefWidth="64.0" showTickLabels="true" showTickMarks="true" snapToTicks="true" VBox.vgrow="ALWAYS">
             <VBox.margin>
                <Insets />
             </VBox.margin>

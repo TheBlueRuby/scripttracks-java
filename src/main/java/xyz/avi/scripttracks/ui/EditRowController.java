@@ -3,11 +3,13 @@ package xyz.avi.scripttracks.ui;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
+import javafx.scene.control.Slider;
 import javafx.scene.control.Spinner;
 import javafx.scene.control.SpinnerValueFactory.IntegerSpinnerValueFactory;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import javafx.util.StringConverter;
 import xyz.avi.scripttracks.types.FaderList;
 import xyz.avi.scripttracks.types.FaderState;
 import xyz.avi.scripttracks.types.IModalController;
@@ -19,11 +21,12 @@ public class EditRowController implements IModalController<ScriptLine> {
     @Override
     public void init() {
         lineNumSpinner.setValueFactory(new IntegerSpinnerValueFactory(0, Integer.MAX_VALUE)); // TODO: unique
-        lineNumSpinner.getValueFactory().setValue(currLine.getLineNumber()); 
+        lineNumSpinner.getValueFactory().setValue(currLine.getLineNumber());
         cueTextbox.setText(currLine.getCue());
         lineTextbox.setText(currLine.getLineContents());
         notesTextbox.setText(currLine.getNotes());
         initDropdowns();
+        initBandFader();
     }
 
     @Override
@@ -109,5 +112,38 @@ public class EditRowController implements IModalController<ScriptLine> {
 
         Stage stage = (Stage) submitButton.getScene().getWindow();
         stage.close();
+    }
+
+    @FXML
+    private Slider bandFader;
+
+    private void initBandFader() {
+        double sliderMin = -12;
+        double sliderMax = 4;
+        final double MIN_DB = -65;
+        final double MAX_DB = 10;
+
+        bandFader.setLabelFormatter(new StringConverter<Double>() {
+            @Override
+            public String toString(Double sliderValue) {
+                if (sliderValue == -10.0) {
+                    return "-∞ dB";
+                }
+                double sliderValAbs = Math.abs(sliderValue);
+                double dBValAbs;
+                if (sliderValAbs <= 2) {
+                    dBValAbs = sliderValAbs * 2.5;
+                } else {
+                    dBValAbs = Math.pow(2, sliderValAbs / 2) * 2.5;
+                }
+                double dBValue = Math.copySign(dBValAbs, sliderValue);
+                return String.format("%.1f dB", dBValue);
+            }
+
+            @Override
+            public Double fromString(String str) {
+                return Double.valueOf(str);
+            }
+        });
     }
 }
